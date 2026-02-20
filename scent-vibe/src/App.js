@@ -34,8 +34,8 @@ const WispySmoke = React.memo(({ params = {} }) => {
       group.current.rotation.y += 0.003;
       group.current.position.y = Math.sin(t * 0.5) * 0.2;
       group.current.rotation.x = THREE.MathUtils.lerp(
-        group.current.rotation.x, 
-        mouse.y * 0.5, 
+        group.current.rotation.x,
+        mouse.y * 0.5,
         0.08
       );
       group.current.rotation.z = Math.sin(t * 0.2) * 0.04;
@@ -102,6 +102,8 @@ const Spinner = () => (
   </div>
 );
 
+import VirtualScentDrawer from './components/VirtualScentDrawer';
+
 // Main App
 export default function App() {
   const [immersive, setImmersive] = useState(false);
@@ -148,6 +150,9 @@ export default function App() {
   return (
     <>
       <div style={{ position: 'relative', width: '100vw', height: '100vh' }}>
+        <div style={{ position: 'fixed', top: '2rem', right: '2rem', zIndex: 100 }}>
+          <VirtualScentDrawer />
+        </div>
         {immersive ? (
           <Suspense fallback={null}>
             <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
